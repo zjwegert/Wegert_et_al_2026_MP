@@ -10,6 +10,7 @@ vf = 0.15          # Volume fraction
 α_coeff = 2        # Regularisation coefficient extension-regularisation
 iter_mod = 1       # Write output every iter_mod iterations
 order = 1
+path = "results/cantilever_E1=1.0_E2=0.5/"
 
 # Model and some refinement
 xmax,ymax=(2.0,1.0)
@@ -181,7 +182,6 @@ a_hilb((p1,p2),(q1,q2)) = ∫(α^2*∇(p1)⋅∇(q1) + p1*q1 + α^2*∇(p2)⋅�
 vel_ext = VelocityExtension(a_hilb,U_reg,V_reg;ls=BlockDiagonalSolver([LUSolver(),LUSolver()]))
 
 ## Optimiser
-path = "results/cantilever_E1=1.0_E2=0.5/"
 mkpath(path)
 optimiser = HilbertianProjection(pcfs,ls_evo,vel_ext,φh;verbose=true,constraint_names=[:Vol_Ω2,:Vol_Ω3],ls_γ_max=0.1)
 for (it,_,φh) in optimiser

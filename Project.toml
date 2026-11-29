@@ -1,7 +1,7 @@
 name = "Wegert_et_al_2026_MP"
 uuid = "ed11f298-cb88-4fdf-baad-de53a91f3a9d"
-authors = ["Zachary J Wegert", "Martin Berggren", "Vivien J Challis"]
 version = "1.0.0-DEV"
+authors = ["Zachary J Wegert", "Martin Berggren", "Vivien J Challis"]
 
 [deps]
 Gridap = "56d4f2e9-7ea1-5844-9cf6-b9c51ca7ce8e"
@@ -11,6 +11,7 @@ GridapPETSc = "bcdc36c2-0c3e-11ea-095a-c9dadae499f1"
 GridapSolvers = "6d3209ee-5e3c-4db7-a716-942eb12ed534"
 GridapTopOpt = "27dd0110-1916-4fd6-8b4b-1bc109db1170"
 MPIPreferences = "3da0fdf6-3ccc-4f1b-acd9-58baa6c99267"
+PETSc_jll = "8fa3689e-f0b9-5420-9873-adf6ccf46f2d"
 PartitionedArrays = "5a9dfac6-5c52-46f7-8278-5e2210713be9"
 
 [compat]
@@ -21,6 +22,7 @@ GridapPETSc = "0.5.8"
 GridapSolvers = "0.7.1"
 GridapTopOpt = "0.5.0"
 MPIPreferences = "0.1.12"
+PETSc_jll = "3.22.2"
 PartitionedArrays = "0.3.5"
 julia = "1.10.10"
 

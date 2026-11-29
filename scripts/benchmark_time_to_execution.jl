@@ -35,7 +35,7 @@ J(φhᵢ) = ∫(g)dΩ
 
 using BenchmarkTools
 function ad_run()
-  gradient(J,φhᵢ);
+  dJ = gradient(J,φhᵢ);
   assemble_vector(dJ,Vφᵢ)
 end
 @benchmark ad_run()

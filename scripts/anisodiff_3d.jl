@@ -4,7 +4,7 @@ using GridapTopOpt, GridapSolvers
 using GridapSolvers, GridapSolvers.BlockSolvers, GridapSolvers.NonlinearSolvers
 using GridapDistributed, GridapPETSc, PartitionedArrays
 
-dir_path = ARGS[1]
+dir_path = isassigned(ARGS, 1) ? ARGS[1] : "results/anisodiff_3d/"
 
 function main(ranks,mesh_partition,path)
   # Output path
