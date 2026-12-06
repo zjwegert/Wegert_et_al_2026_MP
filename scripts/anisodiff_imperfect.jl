@@ -5,9 +5,9 @@ using GridapSolvers, GridapSolvers.BlockSolvers
 
 n = 25
 vf = 0.05
-α_coeff = 2
+α_coeff = 3
 iter_mod = 1
-path = "results/iso_imperfect_vf$vf/"
+path = "results/aniso_imperfect_vf$vf/"
 mkpath(path)
 
 # Model and some refinement
@@ -101,10 +101,11 @@ end
 
 ## Weak form
 using Gridap.TensorValues
-A1 = SymTensorValue(1,0.0,1)
-A2 = SymTensorValue(0.25,0.0,0.25)
-γg = 0.1*maximum(A1)
-α_cond = 1.0;
+A1 = SymTensorValue(5,0.0,1)
+A2 = SymTensorValue(1,0.0,5)
+γg1 = 0.1*maximum(A1)
+γg2 = 0.1*maximum(A2)
+α_cond = 5.0;
 jump_u(u1,u2) = u1 - u2
 
 function a((u1,u2),(v1,v2),(φh1,φh2))
@@ -112,8 +113,8 @@ function a((u1,u2),(v1,v2),(φh1,φh2))
   n_Γg1 = Ωs.n_Γg1; n_Γg3 = Ωs.n_Γg3
   return ∫( ∇(v1)⋅(A1⋅∇(u1)) )Ωs.dΩ1 + ∫( ∇(v2)⋅(A2⋅∇(u2)) )Ωs.dΩ3 +
     ∫(α_cond*jump_u(v1,v2)*jump_u(u1,u2))Ωs.dΓ13 +
-    ∫( (γg*h)*jump(n_Γg1⋅∇(v1))*jump(n_Γg1⋅∇(u1)) )Ωs.dΓg1 +
-    ∫( (γg*h)*jump(n_Γg3⋅∇(v2))*jump(n_Γg3⋅∇(u2)) )Ωs.dΓg3 +
+    ∫( (γg1*h)*jump(n_Γg1⋅∇(v1))*jump(n_Γg1⋅∇(u1)) )Ωs.dΓg1 +
+    ∫( (γg2*h)*jump(n_Γg3⋅∇(v2))*jump(n_Γg3⋅∇(u2)) )Ωs.dΓg3 +
     ∫(Ωs.χ*v1*u1)Ωs.dΩ1 + ∫(Ωs.χ*v2*u2)Ωs.dΩ3
 end
 
@@ -167,7 +168,8 @@ a_hilb((p1,p2),(q1,q2)) = ∫(α^2*∇(p1)⋅∇(q1) + p1*q1 + α^2*∇(p2)⋅�
 vel_ext = VelocityExtension(a_hilb,U_reg,V_reg;ls=BlockDiagonalSolver([LUSolver(),LUSolver()]))
 
 ## Optimiser
-optimiser = HilbertianProjection(pcfs,ls_evo,vel_ext,φh;verbose=true,constraint_names=[:Vol_Ω1,:Vol_Ω3],γ=0.1,ls_γ_max=0.1)
+optimiser = HilbertianProjection(pcfs,ls_evo,vel_ext,φh;verbose=true,constraint_names=[:Vol_Ω1,:Vol_Ω3],
+  γ=0.15,ls_γ_max=0.15,ls_enable_it=150)
 for (it,_,φh) in optimiser
   if iszero(it % iter_mod)
     uh = get_state(state_collection.state_map)
