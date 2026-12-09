@@ -3,9 +3,9 @@ using Gridap, Gridap.Geometry, Gridap.Algebra, Gridap.FESpaces, Gridap.Fields, G
 using GridapEmbedded, GridapEmbedded.LevelSetCutters
 using GridapTopOpt: PolytopalCellCutterMap, pref_to_gen_polytope_graph
 
-# Fig2
+# Fig1
 begin
-path = "results/Fig2/"
+path = "results/Fig1/"
 mkpath(path)
 base_model = UnstructuredDiscreteModel(CartesianDiscreteModel((0,1,0,1),(13,13)))
 ref_model = refine(base_model, refinement_method = "barycentric")

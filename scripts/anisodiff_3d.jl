@@ -4,6 +4,16 @@ using GridapTopOpt, GridapSolvers
 using GridapSolvers, GridapSolvers.BlockSolvers, GridapSolvers.NonlinearSolvers
 using GridapDistributed, GridapPETSc, PartitionedArrays
 
+### Solve the three-dimensional anisotropic diffusion problem formulated in Section 6.1 (Figure 17)
+# 
+# Executing this script requires MPI and PETSc. The script can be run with the following command:
+#   `mpirun -n 16 julia --project -O0 scripts/anisodiff_3d.jl`
+#
+# Note: 
+#   1. The flag '-O0' is optional but will improve time to first execution.
+#   2. To run the code in serial, change `mesh_partition = (2,2,4)` to `mesh_partition = (1,1,1)` and run the code with `julia --project -O0 anisodiff_3d.jl`.
+#   3. Vol_Ω1, Vol_Ω2, and Vol_Ω3 correspond to the value of the volume constraint for each phase.
+
 dir_path = isassigned(ARGS, 1) ? ARGS[1] : "results/anisodiff_3d/"
 
 function main(ranks,mesh_partition,path)

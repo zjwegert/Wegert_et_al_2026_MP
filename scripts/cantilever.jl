@@ -4,6 +4,14 @@ using GridapTopOpt, GridapSolvers
 using GridapSolvers, GridapSolvers.BlockSolvers
 using FiniteDiff
 
+### Solve the two-dimensional cantilever problem formulated in Section 6.3 (Figure 19)
+# 
+# This script can be executed directly or via the REPL by calling 
+#   `include("scripts/cantilever.jl")`.
+#
+# Note:
+#  1. Vol_Ω2 and Vol_Ω3 correspond to the value of the volume constraint for D_φ₁ᶜ ∩ D_φ₂ and Dφ₁ ∩ Dφ₂, respectively.
+
 n = 25             # mesh size
 max_steps = 10     # Time-steps for evolution equation
 vf = 0.15          # Volume fraction

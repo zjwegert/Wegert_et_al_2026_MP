@@ -3,6 +3,14 @@ using GridapEmbedded, GridapEmbedded.LevelSetCutters
 using GridapTopOpt, GridapSolvers
 using GridapSolvers, GridapSolvers.BlockSolvers
 
+### Solve the two-dimensional anisotropic diffusion problem formulated in Section 6.1 (Figure 15)
+# 
+# This script can be executed directly or via the REPL by calling 
+#   `include("scripts/anisodiff.jl")`.
+#
+# Note:
+#  1. Vol_Ω1 and Vol_Ω3 correspond to the value of the volume constraint for D_φ₁ ∩ D_φ₂ᶜ and Dφ₁ ∩ Dφ₂, respectively.
+
 n = 25
 vf = 0.05
 α_coeff = 3

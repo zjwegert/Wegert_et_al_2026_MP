@@ -6,19 +6,25 @@ using GridapDistributed, GridapPETSc, PartitionedArrays
 using PartitionedArrays
 using GridapTopOpt
 
-write_dir = ARGS[1]
-nprocs = parse(Int,ARGS[2])
-linesearch = ARGS[3]
-γ = parse(Float64,ARGS[4])
-alpha = parse(Float64,ARGS[5])
-E1 = parse(Float64,ARGS[6])
-E2 = parse(Float64,ARGS[7])
-vf = parse(Float64,ARGS[8])
-γg = parse(Float64,ARGS[9])
+### Solve the two-dimensional FSI problem formulated in Section 6.4 (Figure 20)
+# 
+# Executing this script requires MPI. The script can be run with the following command:
+#   `mpirun -n 4 julia --project -O0 scripts/fsi.jl`
+
+# Defaults (run on 4 processes via MPI, use nproc=1 if serial required)
+write_dir = isassigned(ARGS, 1) ? parse(Float64,ARGS[1]) : "results/fsi/"
+nprocs = isassigned(ARGS, 2) ? parse(Float64,ARGS[2]) : 4
+linesearch = isassigned(ARGS, 3) ? parse(Float64,ARGS[3]) : "off"
+γ = isassigned(ARGS, 4) ? parse(Float64,ARGS[4]) : 0.15
+alpha = isassigned(ARGS, 5) ? parse(Float64,ARGS[5]) : 4.0
+E1 = isassigned(ARGS, 6) ? parse(Float64,ARGS[6]) : 1.0
+E2 = isassigned(ARGS, 7) ? parse(Float64,ARGS[7]) : 0.1
+vf = isassigned(ARGS, 8) ? parse(Float64,ARGS[8]) : 0.035
+γg = isassigned(ARGS, 9) ? parse(Float64,ARGS[9]) : 0.5
 
 function main(model,geo_params,ranks,ls,γ,alpha,E1,E2,vf,γg,write_dir)
   # Output path
-  path="$(write_dir)/MPI_FSI_LineSearch=$(ls)_γ=$(γ)_α=$(alpha)_E1=$(E1)_E2=$(E2)_vf=$(vf)_γg=$(γg)/"
+  path="$(write_dir)/FSI_LineSearch=$(ls)_γ=$(γ)_α=$(alpha)_E1=$(E1)_E2=$(E2)_vf=$(vf)_γg=$(γg)/"
   files_path = path*"data/"
   model_path = path*"model/"
   if i_am_main(ranks)
